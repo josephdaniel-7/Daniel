@@ -1,6 +1,6 @@
 # Daniel’s Portfolio
 
-[Visit the live portfolio](https://joseph-daniyel-portfolio.vercel.app)
+[Visit the live portfolio](https://portfolioofdaniel.vercel.app)
 
 The portfolio is a self-contained website in [index.html](./index.html). Open that file in a browser to view it locally.
 
