@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#0e0e10">
   <meta name="description" content="Daniel's freshman portfolio at Aditya University. Explore his interests in robotics, chess, C and C++, and his goal of starting a company.">
-  <title>Daniel’s Portfolio</title>
+  <title>Joseph Daniyel’s Portfolio</title>
   <style>
     :root{color-scheme:dark;--ink:#0e0e10;--panel:#1b1919;--line:#383130;--paper:#f4f1e9;--muted:#bbbfce;--accent:#ff9b50;--fire:#ff7638;--mono:ui-monospace,Consolas,monospace;--display:"Arial Black","Segoe UI Black",system-ui,sans-serif}
     *{box-sizing:border-box}
@@ -628,6 +628,12 @@
       [data-chapter="arena"] .chapter-secret::after{top:32%}
     }
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}[data-reveal]{opacity:1;transform:none}}
+  
+    .project-panel{border:1px solid var(--line);background:var(--panel);padding:clamp(20px,4vw,42px);position:relative;border-left:4px solid var(--fire)}
+    .project-panel h3{font-size:clamp(1.8rem,4vw,3rem);margin:.3rem 0;line-height:1.1}
+    .project-panel p{max-width:65ch;color:var(--muted)}
+    .project-links,.contact-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px;align-items:center}
+    .project-links .button,.contact-links .button{overflow-wrap:anywhere}
   </style>
 </head>
 <body id="top">
@@ -637,6 +643,7 @@
       <a class="brand" href="#top"><span class="mark" aria-hidden="true">D</span>Daniel’s Portfolio</a>
       <div class="nav-links">
         <a class="optional" href="#profile">Profile</a>
+        <a href="#projects">Projects</a>
         <a class="optional" href="#results">Results</a>
         <a href="#arena">Arena</a>
         <a class="optional" href="#next">What’s next</a>
@@ -653,7 +660,7 @@
       <div class="cover-slash" aria-hidden="true"></div>
       <div class="wrap hero-copy">
         <p class="eyebrow">Freshman · Aditya University</p>
-        <h1 id="hero-title">Daniel</h1>
+        <h1 id="hero-title">Joseph Daniyel</h1>
         <p class="hero-sub">I’m drawn to <strong class="highlight">robotics</strong>, <strong class="highlight">chess</strong>, and problems that make me think a move ahead.</p>
         <div class="actions">
           <a class="button" href="#arena">Enter the arena <span aria-hidden="true">↗</span></a>
@@ -741,6 +748,26 @@
       </div>
     </section>
 
+    <section id="projects" data-chapter="projects" aria-labelledby="projects-title">
+      <div class="wrap">
+        <div class="intro">
+          <div><p class="eyebrow">Projects</p><h2 class="chapter-title" id="projects-title">What I’ve <em>built</em></h2></div>
+          <p class="lede">A project exploring how to catch functional issues in AI-built websites before users encounter them.</p>
+        </div>
+        <article class="project-panel">
+          <p class="eyebrow">Web application · Interactive prototype</p>
+          <h3>FlawLens</h3>
+          <p>See the flaws before your users do. FlawLens helps developers organize reviews, run basic HTML checks, record findings, and generate evidence-based reports. Its three-stage workflow covers scope, review, and reporting.</p>
+          <ul class="tags" aria-label="FlawLens technologies"><li>JavaScript</li><li>HTML</li><li>CSS</li><li>Node.js</li><li>SQLite</li><li>Vercel</li></ul>
+          <div class="project-links">
+            <a class="button" href="https://flawlens.vercel.app" target="_blank" rel="noopener noreferrer">Visit FlawLens ↗</a>
+            <a class="button ghost" href="https://github.com/josephdaniel-7/Daniel/tree/flawlens-project/FlawLens" target="_blank" rel="noopener noreferrer">View source ↗</a>
+          </div>
+          <p class="small">The live version is a browser-only prototype.</p>
+        </article>
+      </div>
+    </section>
+
     <section class="scores" id="results" data-chapter="results" aria-labelledby="scores-title">
       <div class="wrap">
         <p class="eyebrow">Academics</p><h2 class="chapter-title" id="scores-title">My <em>results</em></h2>
@@ -814,12 +841,17 @@
       <div class="wrap">
         <p class="eyebrow">Get in touch</p><h2 class="chapter-title" id="contact-title">Have something <em>in mind?</em></h2>
         <p class="lede">I’d love to hear about a robotics club, a chess match, or an idea we could build together.</p>
-        <a class="button" href="mailto:josephdanielrai@gmail.com">josephdanielrai@gmail.com <span aria-hidden="true">↗</span></a>
+        <p><strong>Joseph Daniyel</strong></p>
+        <div class="contact-links">
+          <a class="button" href="mailto:josephdanielrai@gmail.com">josephdanielrai@gmail.com ↗</a>
+          <a class="button ghost" href="tel:7386034216">7386034216 ↗</a>
+          <a class="button ghost" href="https://github.com/josephdaniel-7" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        </div>
       </div>
     </section>
   </main>
   <div class="unlock-message" id="unlock-message" role="status" aria-live="polite" aria-atomic="true"><span></span></div>
-  <footer class="footer"><div class="wrap"><span>Daniel · Aditya University</span><a href="#top">Back to top ↑</a></div></footer>
+  <footer class="footer"><div class="wrap"><span>Joseph Daniyel · Aditya University</span><a href="#top">Back to top ↑</a></div></footer>
   <script>
     const encounters = [
       { name: 'Tracker', signal: 'A tracking beam locks onto your position.', effect: 'probe', move: 'Dodge' },
