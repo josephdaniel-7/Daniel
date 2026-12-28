@@ -137,7 +137,9 @@ const server = http.createServer(async (req, res) => {
     if (path === '/api/action' && req.method === 'POST') {
       const b = await body(req), ids = new Set(visible(u).map(p => p.id));
       if (b.action === 'submit') {
-        if (!b.name?.trim() || !b.authority || !b.description?.trim() || !b.scope?.trim() || !/^https?:\/\//i.test(b.url || '')) return send(res, 400, { error: 'Name, URL, description, scope and authorization are required.' });
+        const hasWebsite = /^https?:\/\//i.test(b.url || '');
+        const hasRepository = /^https:\/\/github\.com\/[a-zA-Z0-9_.-]+\/[a-zA-Z0-9_.-]+\/?$/.test(b.github || '');
+        if (!b.name?.trim() || !b.authority || !b.description?.trim() || !b.scope?.trim() || (!hasWebsite && !hasRepository)) return send(res, 400, { error: 'Name, website or GitHub repository, description, scope and authorization are required.' });
         const pid = id(); project(pid, u.id, { ...b, id: pid, name: b.name.trim(), status: 'Submitted', date: now(), readiness: 'Insufficient evidence', demo: u.id === 'demo' });
         log(u.id, b.name + ' submitted', pid);
       } else if (b.action === 'profile') {

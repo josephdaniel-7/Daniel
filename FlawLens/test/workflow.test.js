@@ -57,6 +57,8 @@ test('local submission, review, report and retest workflow', async () => {
     assert.equal(report.readiness, 'Needs improvement');
     state = await request('action', { action: 'retest', projectId: pid, note: 'Updated calculation' });
     assert.ok(state.records.some(r => r.projectId === pid && r.type === 'retest'));
+    state = await request('action', { action: 'submit', name: 'Repository only', github: 'https://github.com/example/project', description: 'Source project', scope: 'Documented workflows', authority: true });
+    assert.ok(state.projects.some(p => p.name === 'Repository only' && !p.url));
     state = await request('auth', { mode: 'register', name: 'Student', email: 'student@example.com', password: 'example-password' });
     assert.equal(state.user.role, 'Client');
     assert.equal(state.projects.length, 0);

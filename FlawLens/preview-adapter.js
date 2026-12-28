@@ -29,7 +29,8 @@ export async function previewApi(path,b={}) {
   const log=message=>w.activity.unshift({id:uid(),message,date,read:false});
   const add=(projectId,type,body)=>w.records.push({...body,id:uid(),projectId,type,date,demo:store.mode==='demo'});
   if(b.action==='submit'){
-    if(!b.name?.trim()||!b.description?.trim()||!b.scope?.trim()||!b.authority||!/^https?:\/\//i.test(b.url||''))throw Error('Complete the project details and scope.');
+    const website=/^https?:\/\//i.test(b.url||''), repository=/^https:\/\/github\.com\/[a-zA-Z0-9_.-]+\/[a-zA-Z0-9_.-]+\/?$/.test(b.github||'');
+    if(!b.name?.trim()||!b.description?.trim()||!b.scope?.trim()||!b.authority||(!website&&!repository))throw Error('Add a website or GitHub repository, project details and scope.');
     w.projects.push({...b,id:uid(),status:'Submitted',date,demo:store.mode==='demo'});log(b.name+' submitted');
   }else if(b.action==='profile'){store.name=b.name?.trim()||'Preview admin';log('Profile updated')}
   else if(b.action==='read'){w.activity.forEach(a=>a.read=true)}

@@ -9,7 +9,7 @@ test('browser preview keeps sample and personal workspaces separate', async () =
   state=await previewApi('auth',{mode:'demo'});
   assert.equal(state.projects.length,1);
   state=await previewApi('auth',{mode:'workspace'});
-  state=await previewApi('action',{action:'submit',name:'Preview project',url:'https://example.com',description:'Example',scope:'Navigation',authority:true});
+  state=await previewApi('action',{action:'submit',name:'Preview project',github:'https://github.com/example/project',description:'Example',scope:'Navigation',authority:true});
   assert.equal(state.projects.length,1);
   const projectId=state.projects[0].id;
   state=await previewApi('action',{action:'plan',projectId,plan:[{id:'T-1',critical:true}]});
