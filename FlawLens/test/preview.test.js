@@ -1,0 +1,21 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+test('browser preview keeps sample and personal workspaces separate', async () => {
+  const memory=new Map();
+  globalThis.localStorage={getItem:k=>memory.get(k)??null,setItem:(k,v)=>memory.set(k,v)};
+  const {previewApi}=await import('../preview-adapter.js');
+  let state=await previewApi('bootstrap');
+  assert.equal(state.projects.length,0);
+  state=await previewApi('auth',{mode:'demo'});
+  assert.equal(state.projects.length,1);
+  state=await previewApi('auth',{mode:'workspace'});
+  state=await previewApi('action',{action:'submit',name:'Preview project',url:'https://example.com',description:'Example',scope:'Navigation',authority:true});
+  assert.equal(state.projects.length,1);
+  const projectId=state.projects[0].id;
+  state=await previewApi('action',{action:'plan',projectId,plan:[{id:'T-1',critical:true}]});
+  state=await previewApi('action',{action:'result',projectId,testId:'T-1',status:'Passed',title:'Navigation',expected:'Page opens',observed:'Page opens'});
+  assert.equal(state.projects[0].readiness,'User-ready within assessed scope');
+  await previewApi('auth',{mode:'demo'});
+  state=await previewApi('auth',{mode:'workspace'});
+  assert.equal(state.projects[0].name,'Preview project');
+});
