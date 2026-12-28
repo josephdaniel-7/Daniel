@@ -1,8 +1,8 @@
-# Daniel’s Portfolio
+# Joseph Daniyel’s Portfolio
 
 [Visit the live portfolio](https://portfolioofdaniel.vercel.app)
 
-The portfolio is a self-contained website in [index.html](./index.html). Open that file in a browser to view it locally.
+The portfolio is a self-contained website in [index.html](./index.html). Open that file in a browser to view it locally. The portfolio features FlawLens and links to Joseph’s contact information and GitHub profile.
 
 ## FlawLens
 
