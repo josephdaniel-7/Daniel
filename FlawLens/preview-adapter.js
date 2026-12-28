@@ -28,7 +28,13 @@ export async function previewApi(path,b={}) {
   const w=store[store.mode], date=new Date().toISOString();
   const log=message=>w.activity.unshift({id:uid(),message,date,read:false});
   const add=(projectId,type,body)=>w.records.push({...body,id:uid(),projectId,type,date,demo:store.mode==='demo'});
-  if(b.action==='submit'){
+  if(b.action==='private-draft'){
+    if(!b.name?.trim()||!/^https:\/\/github\.com\/[a-zA-Z0-9_.-]+\/[a-zA-Z0-9_.-]+\/?$/.test(b.github||'')||!Array.isArray(b.checks)||b.checks.length>20)throw Error('Invalid documentation draft.');
+    const pid=uid();
+    w.projects.push({id:pid,name:b.name,github:b.github,category:'Documentation review',description:'Private documentation-based review draft. The application has not been run.',scope:'Suggested checks from public documentation.',status:'Draft',reviewKind:'Documentation review',date});
+    b.checks.forEach(c=>add(pid,'result',{title:c.title,category:c.category,steps:c.steps,expected:c.expected,observed:'Not run yet.',status:'Not assessed'}));
+    log('Private documentation draft created');
+  }else if(b.action==='submit'){
     const website=/^https?:\/\//i.test(b.url||''), repository=/^https:\/\/github\.com\/[a-zA-Z0-9_.-]+\/[a-zA-Z0-9_.-]+\/?$/.test(b.github||'');
     if(!b.name?.trim()||!b.description?.trim()||!b.scope?.trim()||!b.authority||(!website&&!repository))throw Error('Add a website or GitHub repository, project details and scope.');
     w.projects.push({...b,id:uid(),status:'Submitted',date,demo:store.mode==='demo'});log(b.name+' submitted');

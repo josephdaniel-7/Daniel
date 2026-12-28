@@ -6,7 +6,7 @@ app="import { previewApi } from './preview-adapter.js';\n"+app.replace('async fu
 app=app.replace(/^    case 'account':.*$/m,`    case 'account':dialog('Preview workspace','<p class="muted">Changes are stored only in this browser.</p><div class="stack"><button class="btn" data-nav="Settings">Profile and appearance</button><button class="btn" data-act="workspace">Personal preview</button><button class="btn" data-act="demo">Sample workspace</button><button class="btn" data-nav="Welcome">Product overview</button></div>');break;`);
 app=app.replace('<button class="btn" data-act="login">Sign in</button><button class="btn primary" data-act="register">Create account</button>','<button class="btn primary" data-nav="Overview">Open workspace</button>');
 writeFileSync('vercel-preview/app.js',app);
-let html=readFileSync('index.html','utf8').replace('<body>','<body>\n  <div class="preview-banner">Browser-only preview · Data stays in this browser. Shared accounts and remote testing are unavailable.</div>');
+let html=readFileSync('index.html','utf8').replace('<body>','<body>\n  <div class="preview-banner">Browser-only preview · Project details and results are stored in this browser profile. GitHub import sends the public repository URL to GitHub. Avoid confidential data on shared devices.</div>');
 html=html.replace('</head>','<style>.preview-banner{background:#302034;color:#ffe8fa;padding:8px 14px;text-align:center;font:600 12px/1.5 system-ui}.shell .sidebar{height:calc(100vh - 34px)}</style></head>');
 writeFileSync('vercel-preview/index.html',html);
 writeFileSync('vercel-preview/vercel.json',JSON.stringify({version:2,framework:null,outputDirectory:'.'},null,2));

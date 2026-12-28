@@ -136,3 +136,6 @@ tbody tr:hover{background:#7775ff0c}
   .fact-card{position:relative;right:auto;bottom:auto;margin:0 15px 15px auto;width:min(300px,calc(100vw - 30px))}
 }
 @media print{.fact-card{display:none!important}}
+.beginner-guide{margin:12px 0;padding:12px 14px;border-left:3px solid var(--accent);background:var(--panel2);border-radius:8px;color:var(--muted)}
+.beginner-guide p+p{margin-top:5px}
+.beginner-guide b{color:var(--text)}

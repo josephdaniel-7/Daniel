@@ -18,4 +18,8 @@ test('browser preview keeps sample and personal workspaces separate', async () =
   await previewApi('auth',{mode:'demo'});
   state=await previewApi('auth',{mode:'workspace'});
   assert.equal(state.projects[0].name,'Preview project');
+  state=await previewApi('action',{action:'private-draft',name:'Example repository',github:'https://github.com/example/repo',checks:[{title:'Navigation',steps:'Open the menu.',expected:'Menu opens.',category:'Frontend'}]});
+  const draft=state.projects.find(p=>p.name==='Example repository');
+  assert.equal(draft.reviewKind,'Documentation review');
+  assert.equal(state.records.find(r=>r.projectId===draft.id).status,'Not assessed');
 });

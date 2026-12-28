@@ -136,7 +136,7 @@ function shell(content){
   '<div class="side-bottom">'+navButton('Settings','sliders')+navButton('About','shield')+'</div></aside>'+
   '<main class="main"><header class="topbar"><div class="crumb"><button class="icon-btn mobile-menu" data-act="menu" aria-label="Toggle menu">'+ico('menu')+'</button><span class="optional">Workspace</span>'+ico('arrow')+'<b>'+esc(page)+'</b></div><div class="top-actions">'+
   '<button class="icon-btn" data-act="motion" aria-label="Toggle animations" title="Toggle animations">'+ico('activity')+'</button><button class="icon-btn" data-act="theme" aria-label="Customize themes" title="Customize themes">'+ico('sun')+'</button><button class="icon-btn" data-act="notifications" aria-label="Notifications">'+ico('bell')+'</button>'+
-  '<button class="profile" data-act="account"><span class="avatar">'+esc(name.split(' ').map(x=>x[0]).slice(0,2).join(''))+'</span><span class="profile-name"><b>'+esc(name)+'</b><br><span class="small muted">'+esc(S.user.role)+'</span></span>'+ico('arrow')+'</button></div></header><div class="content">'+(S.user.id==='demo'?'<div class="notice">Demo workspace · All sample projects and results are fictional. <button class="link" data-act="workspace">Open personal workspace</button></div>':'')+content+contactFooter()+'</div></main></div>'+factCard();
+  '<button class="profile" data-act="account"><span class="avatar">'+esc(name.split(' ').map(x=>x[0]).slice(0,2).join(''))+'</span><span class="profile-name"><b>'+esc(name)+'</b><br><span class="small muted">'+esc(S.user.role)+'</span></span>'+ico('arrow')+'</button></div></header><div class="content">'+(S.user.id==='demo'?'<div class="notice">Example workspace · Sample data and documentation-only reviews are labeled. <button class="link" data-act="workspace">Open personal workspace</button></div>':'')+content+contactFooter()+'</div></main></div>'+factCard();
 }
 function contactFooter(){return '<footer class="contact-footer"><div><span class="eyebrow">Contact</span><h3>Joseph Daniyel</h3></div><div class="contact-links"><a href="tel:7386034216">7386034216</a><a href="mailto:josephdanielrai@gmail.com">josephdanielrai@gmail.com</a></div></footer>'}
 function metric(label,value,sub,icon,color){return '<div class="card metric"><div class="metric-top"><span>'+label+'</span><span class="metric-icon '+color+'">'+ico(icon)+'</span></div><strong>'+value+'</strong><div class="small">'+sub+'</div></div>'}
@@ -149,18 +149,38 @@ function overview(){
   const counts=sevs.map(s=>findings.filter(f=>f.severity===s).length);
   let start=0;const segments=counts.map((n,i)=>{const a=start;start+=findings.length?n/findings.length*100:0;return colors[i]+' '+a+'% '+start+'%'}).join(',');
   const passed=results.filter(r=>r.status==='Passed').length, failed=results.filter(r=>r.status==='Failed').length, other=results.length-passed-failed;
+  const tested=new Set(results.filter(r=>['Passed','Failed'].includes(r.status)&&!r.demo).map(r=>r.projectId)).size;
+  const docReviews=S.projects.filter(p=>p.reviewKind==='Documentation review').length;
   const total=Math.max(results.length,1), values=[passed,failed,other];
   let grid='';for(let i=0;i<5;i++)grid+='<line x1="36" y1="'+(12+i*33)+'" x2="490" y2="'+(12+i*33)+'" stroke="currentColor" opacity=".12"/>';
   const bars=values.map((v,i)=>{let h=v/total*132;return '<rect x="'+(75+i*143)+'" y="'+(144-h)+'" width="69" height="'+h+'" rx="5" fill="'+['#7775ff','#ff788b','#56647c'][i]+'"/><text x="'+(109+i*143)+'" y="'+(138-h)+'" text-anchor="middle" fill="currentColor" font-size="12">'+v+'</text><text x="'+(109+i*143)+'" y="163" text-anchor="middle" fill="currentColor" font-size="11">'+['Passed','Failed','Other'][i]+'</text>'}).join('');
-  return heading('Workspace overview','Monitor application reviews and assessment results.',btn('Submit project','submit'))+
+  return heading('Workspace overview','Monitor application reviews and assessment results.','<div class="toolbar">'+(globalThis.APPREVIEW_PREVIEW?'<button class="btn ghost" data-act="public-names">Public app names</button><button class="btn ghost" data-act="private-review">Create private review</button>':'')+btn('Submit project','submit')+'</div>')+
   '<section class="hero"><div class="hero-copy"><span class="eyebrow">'+ico('activity')+' Free assessment workspace</span><h2>See the flaws before your users do.</h2><p>Define your scope, review behavior and get an evidence-based report in three stages.</p></div>'+heroArt()+'</section>'+
-  '<div class="metrics">'+metric('Total projects',S.projects.length,'Across your workspace','folder','')+metric('Active reviews',active,'Currently in review','clock','blue')+metric('Completed',completed,'Finished assessments','check','green')+metric('Findings',findings.length,'Recorded issues','flag','orange')+'</div>'+
+  '<div class="metrics">'+metric('Total projects',S.projects.length,'Across your workspace','folder','')+metric('Active reviews',active,'Currently in review','clock','blue')+metric('Tested projects',tested,docReviews+' documentation reviews','check','green')+metric('Findings',findings.length,'Recorded issues','flag','orange')+'</div>'+
   '<div class="split"><section class="panel"><div class="panel-head"><div><h2>Test results</h2><p>Recorded outcomes across projects</p></div><span class="pill info">All runs</span></div><div class="chart-wrap"><svg class="chart" viewBox="0 0 500 174" role="img" aria-label="Test results: '+passed+' passed, '+failed+' failed, '+other+' other" style="color:var(--muted)">'+grid+bars+'</svg></div></section>'+
   '<section class="panel"><div class="panel-head"><div><h2>Finding severity</h2><p>Distribution of recorded issues</p></div></div><div class="severity"><div class="donut" style="background:'+(findings.length?'conic-gradient('+segments+')':'var(--border)')+'"><div class="donut-inner"><strong>'+findings.length+'</strong><span class="small muted">Findings</span></div></div><div class="severity-list">'+sevs.map((s,i)=>'<div class="severity-row"><span><i class="dot" style="background:'+colors[i]+'"></i>'+s+'</span><b>'+counts[i]+'</b></div>').join('')+'</div></div></section></div>'+
   '<section class="panel"><div class="panel-head"><div><h2>Recent projects</h2><p>Your latest application submissions</p></div><button class="link" data-nav="Projects">View all '+ico('arrow')+'</button></div>'+projectTable([...S.projects].sort((a,b)=>String(b.date).localeCompare(String(a.date))).slice(0,5))+'</section>'+
   '<section class="panel" style="margin-top:18px"><div class="panel-head"><h2>Recent activity</h2></div><div class="pad">'+activityList(S.activity.slice(0,4))+'</div></section>';
 }
 function activityList(items){return items.length?items.map(a=>'<div class="activity"><span class="metric-icon">'+ico('activity')+'</span><div><b>'+esc(a.message)+'</b><div class="small muted">'+date(a.date)+'</div></div></div>').join(''):'<div class="empty">No activity yet.</div>'}
+const beginnerGuides={
+  Frontend:['Open the app and try its main buttons and links.','Each button opens the page or action its label promises.'],
+  Backend:['Complete a normal task with sample data, then check the result.','The app saves and shows the result you expected.'],
+  Accessibility:['Try the page using only the keyboard and check the labels.','You can reach the controls and understand what they do.'],
+  Forms:['Leave a required field blank, then try a valid entry.','The app explains missing information and accepts a valid entry.'],
+  Responsive:['Open the same page on a phone and a wider screen.','Text and buttons remain visible and usable at both sizes.'],
+  'User journeys':['Follow one complete task from start to finish.','The task finishes and shows a clear confirmation.'],
+  Performance:['Time a normal task in the agreed test environment.','The task finishes within the agreed time.'],
+  'Data accuracy':['Compare the displayed result with a known sample calculation.','The displayed values match the sample calculation.'],
+  Recovery:['Interrupt a sample task, then return to it.','The app explains what happened and preserves work where expected.'],
+  'AI quality':['Compare a sample answer with the supplied reference.','The answer matches the reference or clearly states uncertainty.'],
+  Consent:['Read the choices and explanations shown to the user.','A person can understand what they are agreeing to.'],
+  Compatibility:['Try the same task in each browser the app supports.','The task behaves consistently across those browsers.']
+};
+function beginnerGuide(category){
+  const guide=beginnerGuides[category];
+  return guide?'<div class="beginner-guide"><p><b>What to do</b> · '+esc(guide[0])+'</p><p><b>What good looks like</b> · '+esc(guide[1])+'</p></div>':'';
+}
 function recordCards(items){
   return items.length?'<div class="stack">'+items.map(r=>'<article class="panel pad"><div class="heading" style="margin-bottom:8px"><div><span class="eyebrow">'+esc(r.type||'Record')+'</span><h2>'+esc(r.title)+'</h2><p>'+esc(S.projects.find(p=>p.id===r.projectId)?.name||'')+' · '+date(r.date)+'</p></div>'+pill(r.severity||r.status||'Published')+'</div>'+
   (r.impact?'<p class="muted">'+esc(r.impact)+'</p>':'')+
@@ -209,8 +229,8 @@ function verificationStages(p,records){
 }
 function catalogPage(){
   const items=S.catalog.filter(c=>!query||JSON.stringify(c).toLowerCase().includes(query.toLowerCase()));
-  return heading('Test catalog','Reusable functional assessment criteria.',S.user.role==='Admin'?btn('Add test','catalog'): '')+toolbar()+
-  '<div class="stack">'+items.map(c=>'<article class="panel pad"><div class="heading"><div><span class="eyebrow">'+esc(c.category)+' · '+esc(c.id)+'</span><h2>'+esc(c.title)+'</h2></div>'+pill(c.enabled?'Enabled':'Disabled')+'</div><p class="muted">'+esc(c.expected)+'</p>'+
+  return heading('Test catalog','Beginner guides explain what to try and what a good result looks like.',S.user.role==='Admin'?btn('Add test','catalog'): '')+toolbar()+
+  '<div class="notice">Passed means the observed result matched. Failed means it differed. Not assessed means the check has not been verified.</div><div class="stack">'+items.map(c=>'<article class="panel pad"><div class="heading"><div><span class="eyebrow">'+esc(c.category)+' · '+esc(c.id)+'</span><h2>'+esc(c.title)+'</h2></div>'+pill(c.enabled?'Enabled':'Disabled')+'</div>'+beginnerGuide(c.category)+'<p class="small muted">Check requirement · '+esc(c.expected)+'</p>'+
   (S.user.role==='Admin'?'<button class="link" data-act="catalog" data-id="'+esc(c.id)+'">Edit test</button>':'')+'</article>').join('')+'</div>';
 }
 function settingsPage(){return heading('Settings','Manage your workspace preferences.')+'<div class="panel pad"><h2>Profile</h2><form id="profile-form"><div class="field-group"><label for="profile-name">Display name</label><input id="profile-name" name="name" value="'+esc(S.user.name)+'" required></div><button class="btn primary">Save profile</button></form></div>'+themeSettings()+'<div class="panel pad" style="margin-top:18px"><h2>Workspace preferences</h2><label class="auto-label"><input id="show-facts" type="checkbox" '+(factsVisible?'checked':'')+'> Show computer facts every two minutes</label><p class="muted">All current features are free.</p><h2>Account</h2><p class="muted">'+esc(S.user.email)+'</p><button class="btn" data-act="account">Account options</button></div>'}
@@ -306,6 +326,40 @@ async function importGitHub(){
     toast('Repository details imported. Add your app URL if needed.');
   }catch(e){toast(e.message||'Could not import repository.')}
   finally{button.disabled=false;button.textContent='Import from GitHub'}
+}
+function privateReviewDialog(repository=''){
+  formDialog('Create a private review draft',field('Public GitHub repository URL','repository',repository,'url',true)+
+    '<div class="notice">FlawLens reads public documentation from GitHub and creates a checklist in this browser. It does not run the app. Avoid confidential information on shared devices.</div>',async b=>{
+    const button=$('#dialog-form button.primary');button.disabled=true;button.textContent='Reading documentation…';
+    try{
+      const url=new URL(b.repository.trim()), parts=url.pathname.split('/').filter(Boolean);
+      if(url.protocol!=='https:'||url.hostname!=='github.com'||parts.length!==2||!parts.every(p=>/^[a-zA-Z0-9_.-]+$/.test(p)))throw Error('Enter a public GitHub repository URL.');
+      const repo=parts[0]+'/'+parts[1].replace(/\.git$/,'');
+      const base='https://api.github.com/repos/'+repo;
+      const [metaResponse,readmeResponse]=await Promise.all([fetch(base),fetch(base+'/readme',{headers:{Accept:'application/vnd.github.raw+json'}})]);
+      if(!metaResponse.ok||!readmeResponse.ok)throw Error('Public repository documentation could not be loaded. GitHub may have reached its request limit.');
+      const meta=await metaResponse.json();let docs=await readmeResponse.text();
+      if(docs.includes('docs/TWO_PHONE_TEST_PLAN.md')){
+        const extra=await fetch(base+'/contents/docs/TWO_PHONE_TEST_PLAN.md',{headers:{Accept:'application/vnd.github.raw+json'}});
+        if(extra.ok)docs+='\n'+await extra.text();
+      }
+      const templates=[
+        [/offline/i,'Offline status','In a simulated test environment, view the app while it is offline.','The app clearly shows that it is offline and explains pending actions.','User journeys'],
+        [/\bqr\b/i,'QR display','Open the QR display in a simulated flow.','The QR and any countdown are easy to see.','Frontend'],
+        [/receipt/i,'Receipt remains visible','Open a sample receipt, then reload the page.','The same receipt remains visible when the app is expected to save it.','Recovery'],
+        [/reconnect|sync/i,'Reconnect status','Reconnect a simulated device after an offline session.','The app clearly explains the updated status.','User journeys'],
+        [/telugu|hindi|hindi|language|localiz/i,'Language selection','Choose each documented language in the app.','Labels and instructions appear in the selected language.','Accessibility'],
+        [/onboarding/i,'Onboarding guide','Open the getting-started guide and move through its steps.','Each step explains the next action.','Frontend']
+      ];
+      const checks=templates.filter(([pattern])=>pattern.test(docs)).map(([,title,steps,expected,category])=>({title,steps,expected,category}));
+      if(!checks.length)checks.push({title:'Main user task',steps:'Read the README and describe one normal task to try.',expected:'The task has a clear, observable result.',category:'User journeys'});
+      if(S.user.id==='demo')S=await api('auth',{mode:'workspace'});
+      S=await api('action',{action:'private-draft',name:meta.name,github:meta.html_url,checks});
+      const p=[...S.projects].reverse().find(p=>p.github===meta.html_url&&p.reviewKind==='Documentation review');
+      history.replaceState(null,'',location.pathname);
+      nav('Project details',p.id);toast('Private documentation draft created');
+    }catch(e){toast(e.message||'Could not create the draft.');button.disabled=false;button.textContent='Create draft'}
+  },'Create draft');
 }
 function formDialog(title,fields,handler,label='Save'){
   dialog(title,'<form id="dialog-form">'+fields+'<div class="dialog-actions"><button type="button" class="btn" data-act="close">Cancel</button><button class="btn primary">'+esc(label)+'</button></div></form>');
@@ -420,6 +474,11 @@ document.addEventListener('click',async e=>{
   switch(a){
     case 'menu':mobile=!mobile;render();break;
     case 'github-import':await importGitHub();break;
+    case 'private-review':privateReviewDialog();break;
+    case 'public-names':{
+      const names=[...new Set(['Air-UPI',...S.projects.map(p=>p.name)])];
+      dialog('Application names','<p class="muted">Name-only view</p>'+names.map(n=>'<div class="activity"><b>'+esc(n)+'</b></div>').join('')+'<p class="small muted">No links, findings or test details are shown here. Your workspace names are local to this browser.</p>');break
+    }
     case 'hide-facts':factsVisible=false;localStorage.setItem('factsVisible','off');document.querySelector('.fact-card')?.remove();break;
     case 'theme':nav('Settings');$('#theme-settings')?.scrollIntoView({behavior:'smooth',block:'start'});break;
     case 'palette':if(palettes[id]||id==='Custom'){themePrefs.name=id;themePrefs.changed=Date.now();saveThemes();applyPalette();render();toast(id+' theme applied')}break;
@@ -468,4 +527,7 @@ document.addEventListener('click',async e=>{
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
 $('#modal').addEventListener('click',e=>{if(e.target.classList.contains('modal-back'))closeModal()});
-try{S=await api('bootstrap');if(location.search.includes('welcome')||sessionStorage.getItem('signedOut'))page='Welcome';render()}catch(e){$('#app').innerHTML='<div class="loading">Unable to load workspace. Start the local server and refresh.</div>'}
+try{S=await api('bootstrap');if(location.search.includes('welcome')||sessionStorage.getItem('signedOut'))page='Welcome';render();
+  const reviewRepo=new URLSearchParams(location.hash.slice(1)).get('review');
+  if(globalThis.APPREVIEW_PREVIEW&&reviewRepo)privateReviewDialog(reviewRepo);
+}catch(e){$('#app').innerHTML='<div class="loading">Unable to load workspace. Start the local server and refresh.</div>'}
